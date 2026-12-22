@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Base for the overlays. kustomize only loads files in or below a
+# kustomization's own directory, so overlays point at this directory.
+# k8s/optional/ is not listed: apply it by hand where you want it.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 00-namespace.yaml
+  - 01-rbac.yaml
+  - 02-deployment.yaml
+  - 03-configmap.yaml
+  - 04-service.yaml
