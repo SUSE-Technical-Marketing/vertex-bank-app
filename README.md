@@ -68,6 +68,7 @@ vertex-bank-app/
 │   ├── 02-deployment.yaml      # Deployment
 │   ├── 03-configmap.yaml       # Instance name (CLUSTER_NAME)
 │   ├── 04-service.yaml         # NodePort :30080
+│   ├── kustomization.yaml      # base for the overlays
 │   └── optional/
 │       └── vertex-bank-lb-service.yaml   # LoadBalancer variant
 └── overlays/

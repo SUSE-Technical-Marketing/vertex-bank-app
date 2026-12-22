@@ -6,6 +6,12 @@
 # ClusterRoleBinding) pass through unmodified.
 defaultNamespace: vertex-bank
 
+# Every cluster gets kustomize, never the raw repo. A cluster that matches
+# none of the targets below (for example one picked by a GitRepo's own
+# targets) gets the default overlay instead of every YAML file in the repo.
+kustomize:
+  dir: overlays/default
+
 helm:
   # takeOwnership lets Fleet's Helm engine adopt the vertex-bank namespace even
   # if it was pre-created, avoiding "invalid ownership metadata" errors.
